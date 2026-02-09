@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Royal Invitation Awaits ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            font-family: 'MedievalSharp', 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background: #5b7fa6;
+        }
+
+        /* Prairie background - detailed pixel art style */
+        .scene-prairie {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: opacity 1.5s ease;
+            background: 
+                linear-gradient(to bottom, 
+                    #4a5f8c 0%, 
+                    #6b8ab8 15%,
+                    #8ba8d1 30%,
+                    #b8d4e8 45%,
+                    #7a9c6e 60%,
+                    #6b8c5f 75%,
+                    #5a7a50 85%,
+                    #4d6944 100%
+                );
+        }
+
+        /* Beach background - tropical pixel art style */
+        .scene-beach {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            background: 
+                linear-gradient(to bottom, 
+                    #7ec0ee 0%,
+                    #9dd5f3 20%,
+                    #b8e5f8 35%,
+                    #4a9fc8 50%,
+                    #3d8ab5 55%,
+                    #f4d7a8 65%,
+                    #e8c992 80%,
+                    #d4b67c 100%
+                );
+        }
+
+        body.beach-mode .scene-prairie { opacity: 0; }
+        body.beach-mode .scene-beach { opacity: 1; }
+
+        /* Detailed pixel art clouds */
+        .cloud {
+            position: absolute;
+            animation: cloud-float 25s linear infinite;
+        }
+
+        .cloud-pixel {
+            position: absolute;
+            background: white;
+            box-shadow: 
+                2px 0 0 #e8f4f8,
+                -2px 0 0 #e8f4f8,
+                0 2px 0 #e8f4f8,
+                0 -2px 0 #e8f4f8;
+        }
+
+        .cloud-1 {
+            width: 80px;
+            height: 40px;
+            top: 50px;
+            left: -100px;
+        }
+
+        .cloud-1 .cloud-pixel:nth-child(1) { width: 16px; height: 8px; top: 16px; left: 8px; }
+        .cloud-1 .cloud-pixel:nth-child(2) { width: 24px; height: 8px; top: 8px; left: 20px; }
+        .cloud-1 .cloud-pixel:nth-child(3) { width: 32px; height: 8px; top: 16px; left: 24px; }
+        .cloud-1 .cloud-pixel:nth-child(4) { width: 20px; height: 8px; top: 24px; left: 12px; }
+        .cloud-1 .cloud-pixel:nth-child(5) { width: 28px; height: 8px; top: 24px; left: 32px; }
+
+        .cloud-2 {
+            width: 100px;
+            height: 50px;
+            top: 80px;
+            left: -120px;
+            animation-delay: 8s;
+        }
+
+        .cloud-2 .cloud-pixel:nth-child(1) { width: 20px; height: 10px; top: 20px; left: 10px; }
+        .cloud-2 .cloud-pixel:nth-child(2) { width: 30px; height: 10px; top: 10px; left: 25px; }
+        .cloud-2 .cloud-pixel:nth-child(3) { width: 40px; height: 10px; top: 20px; left: 30px; }
+        .cloud-2 .cloud-pixel:nth-child(4) { width: 25px; height: 10px; top: 30px; left: 15px; }
+        .cloud-2 .cloud-pixel:nth-child(5) { width: 35px; height: 10px; top: 30px; left: 40px; }
+
+        .cloud-3 {
+            width: 90px;
+            height: 45px;
+            top: 120px;
+            left: -110px;
+            animation-delay: 15s;
+        }
+
+        .cloud-3 .cloud-pixel:nth-child(1) { width: 18px; height: 9px; top: 18px; left: 9px; }
+        .cloud-3 .cloud-pixel:nth-child(2) { width: 27px; height: 9px; top: 9px; left: 23px; }
+        .cloud-3 .cloud-pixel:nth-child(3) { width: 36px; height: 9px; top: 18px; left: 27px; }
+        .cloud-3 .cloud-pixel:nth-child(4) { width: 22px; height: 9px; top: 27px; left: 14px; }
+
+        @keyframes cloud-float {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Pixel art sun with detailed rays */
+        .sun {
+            position: absolute;
+            top: 60px;
+            right: 80px;
+            width: 48px;
+            height: 48px;
+            animation: sun-glow 4s ease-in-out infinite;
+        }
+
+        .sun-core {
+            width: 32px;
+            height: 32px;
+            background: #ffeb3b;
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            box-shadow: 
+                0 0 0 2px #ffd700,
+                0 0 0 4px #ffeb3b,
+                0 0 20px #ffeb3b,
+                0 0 40px rgba(255, 235, 59, 0.5);
+        }
+
+        .sun-ray {
+            position: absolute;
+            background: #ffeb3b;
+            width: 4px;
+            height: 12px;
+        }
+
+        .sun-ray:nth-child(1) { top: -14px; left: 22px; }
+        .sun-ray:nth-child(2) { bottom: -14px; left: 22px; }
+        .sun-ray:nth-child(3) { left: -14px; top: 22px; width: 12px; height: 4px; }
+        .sun-ray:nth-child(4) { right: -14px; top: 22px; width: 12px; height: 4px; }
+        .sun-ray:nth-child(5) { top: -8px; left: 6px; transform: rotate(-45deg); }
+        .sun-ray:nth-child(6) { top: -8px; right: 6px; transform: rotate(45deg); }
+        .sun-ray:nth-child(7) { bottom: -8px; left: 6px; transform: rotate(45deg); }
+        .sun-ray:nth-child(8) { bottom: -8px; right: 6px; transform: rotate(-45deg); }
+
+        @keyframes sun-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        /* Detailed pixel art sunflowers */
+        .flower {
+            position: absolute;
+            bottom: 0;
+            animation: flower-sway 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flower-sway {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        .flower-head {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            margin: 0 auto 4px;
+        }
+
+        /* Sunflower center */
+        .flower-center {
+            width: 8px;
+            height: 8px;
+            background: #8b4513;
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            box-shadow: 
+                0 0 0 1px #654321,
+                inset 0 1px 0 #654321;
+        }
+
+        /* Sunflower petals in pixel art style */
+        .flower-petal {
+            position: absolute;
+            background: #ffd700;
+            width: 6px;
+            height: 8px;
+            box-shadow: 0 0 0 1px #ffb700;
+        }
+
+        .flower-petal:nth-child(1) { top: 0; left: 7px; }
+        .flower-petal:nth-child(2) { bottom: 0; left: 7px; }
+        .flower-petal:nth-child(3) { left: 0; top: 7px; width: 8px; height: 6px; }
+        .flower-petal:nth-child(4) { right: 0; top: 7px; width: 8px; height: 6px; }
+        .flower-petal:nth-child(5) { top: 2px; left: 2px; width: 5px; height: 5px; transform: rotate(45deg); }
+        .flower-petal:nth-child(6) { top: 2px; right: 2px; width: 5px; height: 5px; transform: rotate(-45deg); }
+        .flower-petal:nth-child(7) { bottom: 2px; left: 2px; width: 5px; height: 5px; transform: rotate(-45deg); }
+        .flower-petal:nth-child(8) { bottom: 2px; right: 2px; width: 5px; height: 5px; transform: rotate(45deg); }
+
+        .flower-stem {
+            width: 3px;
+            height: 30px;
+            background: linear-gradient(to bottom, #4a8b3d, #2d6b2f);
+            margin: 0 auto;
+            box-shadow: inset 1px 0 0 #5a9b4d;
+        }
+
+        .flower-leaf {
+            width: 6px;
+            height: 4px;
+            background: #4a8b3d;
+            position: absolute;
+            bottom: 15px;
+        }
+
+        .flower-leaf:nth-child(1) { left: -5px; transform: rotate(-30deg); }
+        .flower-leaf:nth-child(2) { right: -5px; transform: rotate(30deg); }
+
+        /* Detailed pixel art castle/palace */
+        .castle {
+            position: absolute;
+            bottom: 30%;
+            right: 12%;
+            width: 120px;
+            height: 80px;
+            transition: opacity 1.5s ease;
+            filter: contrast(0.8) brightness(0.9);
+        }
+
+        body.beach-mode .castle { opacity: 0; }
+
+        .castle-tower {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to right, #8b7567, #a08878, #8b7567);
+            box-shadow: 
+                inset 2px 0 0 #9a8878,
+                inset -2px 0 0 #7a6557;
+        }
+
+        .castle-tower:nth-child(1) {
+            left: 0;
+            width: 20px;
+            height: 50px;
+        }
+
+        .castle-tower:nth-child(2) {
+            left: 50px;
+            width: 24px;
+            height: 65px;
+        }
+
+        .castle-tower:nth-child(3) {
+            right: 0;
+            width: 20px;
+            height: 50px;
+        }
+
+        .castle-roof {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 18px solid #b8455d;
+            filter: brightness(0.95);
+        }
+
+        .castle-roof::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: #ffd700;
+            left: 50%;
+            bottom: 100%;
+            transform: translateX(-50%);
+        }
+
+        .castle-window {
+            width: 4px;
+            height: 6px;
+            background: #4a3828;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .castle-window:nth-child(1) { top: 15px; }
+        .castle-window:nth-child(2) { top: 28px; }
+
+        .castle-wall {
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: 50px;
+            height: 42px;
+            background: linear-gradient(to right, #8b7567, #9a8675, #8b7567);
+            box-shadow: inset 0 2px 0 #9a8878;
+        }
+
+        .castle-battlement {
+            position: absolute;
+            top: -6px;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                #8b7567 0%, #8b7567 8%, transparent 8%, transparent 16%,
+                #8b7567 16%, #8b7567 24%, transparent 24%, transparent 32%,
+                #8b7567 32%, #8b7567 40%, transparent 40%, transparent 48%,
+                #8b7567 48%, #8b7567 56%, transparent 56%, transparent 64%,
+                #8b7567 64%, #8b7567 72%, transparent 72%, transparent 80%,
+                #8b7567 80%, #8b7567 88%, transparent 88%, transparent 96%,
+                #8b7567 96%);
+        }
+
+        /* Detailed pixel art palm trees */
+        .palm-tree {
+            position: absolute;
+            bottom: 15%;
+            opacity: 0;
+            transition: opacity 1.5s ease 1s;
+        }
+
+        body.beach-mode .palm-tree { opacity: 1; }
+
+        .palm-trunk {
+            width: 14px;
+            height: 60px;
+            background: linear-gradient(to right, #8b6f47, #a0855f, #8b6f47);
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 
+                inset 2px 0 0 #b89968,
+                inset -2px 0 0 #7a5f3f;
+        }
+
+        .palm-segment {
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            border-top: 1px solid #9a8050;
+        }
+
+        .palm-segment:nth-child(1) { top: 12px; }
+        .palm-segment:nth-child(2) { top: 24px; }
+        .palm-segment:nth-child(3) { top: 36px; }
+        .palm-segment:nth-child(4) { top: 48px; }
+
+        .palm-leaves {
+            width: 70px;
+            height: 50px;
+            position: relative;
+            left: -28px;
+            top: -10px;
+        }
+
+        .palm-leaf {
+            position: absolute;
+            background: linear-gradient(to right, #4a8b3d, #5a9b4d, #4a8b3d);
+            box-shadow: 
+                inset 1px 0 0 #5a9b4d,
+                0 1px 0 #3a7b2d;
+            transform-origin: right center;
+        }
+
+        /* Multiple detailed palm leaves */
+        .palm-leaf:nth-child(1) { 
+            width: 28px; height: 6px; 
+            top: 5px; left: 20px; 
+            transform: rotate(-45deg); 
+        }
+        .palm-leaf:nth-child(2) { 
+            width: 32px; height: 6px; 
+            top: 8px; left: 15px; 
+            transform: rotate(-30deg); 
+        }
+        .palm-leaf:nth-child(3) { 
+            width: 35px; height: 7px; 
+            top: 15px; left: 18px; 
+            transform: rotate(-15deg); 
+        }
+        .palm-leaf:nth-child(4) { 
+            width: 35px; height: 7px; 
+            top: 22px; left: 18px; 
+            transform: rotate(0deg); 
+        }
+        .palm-leaf:nth-child(5) { 
+            width: 32px; height: 6px; 
+            top: 28px; left: 15px; 
+            transform: rotate(15deg); 
+        }
+        .palm-leaf:nth-child(6) { 
+            width: 28px; height: 6px; 
+            top: 32px; left: 20px; 
+            transform: rotate(30deg); 
+        }
+        .palm-leaf:nth-child(7) { 
+            width: 24px; height: 5px; 
+            top: 35px; left: 24px; 
+            transform: rotate(45deg); 
+        }
+
+        /* Beach waves */
+        .wave {
+            position: absolute;
+            bottom: 25%;
+            width: 100%;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 1.5s ease 1s;
+        }
+
+        body.beach-mode .wave { opacity: 1; }
+
+        .wave-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            height: 100%;
+            animation: wave-move 4s ease-in-out infinite;
+        }
+
+        .wave-line:nth-child(1) { 
+            width: 8px; left: 10%; 
+            animation-delay: 0s;
+        }
+        .wave-line:nth-child(2) { 
+            width: 12px; left: 20%; 
+            animation-delay: 0.3s;
+        }
+        .wave-line:nth-child(3) { 
+            width: 10px; left: 35%; 
+            animation-delay: 0.6s;
+        }
+        .wave-line:nth-child(4) { 
+            width: 15px; left: 50%; 
+            animation-delay: 0.9s;
+        }
+        .wave-line:nth-child(5) { 
+            width: 9px; left: 68%; 
+            animation-delay: 1.2s;
+        }
+        .wave-line:nth-child(6) { 
+            width: 11px; left: 82%; 
+            animation-delay: 1.5s;
+        }
+
+        @keyframes wave-move {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.9; }
+        }
+
+        /* Detailed pixel art butterfly */
+        .butterfly {
+            position: absolute;
+            width: 24px;
+            height: 20px;
+            animation: butterfly-fly 18s ease-in-out infinite;
+            z-index: 100;
+        }
+
+        @keyframes butterfly-fly {
+            0% { 
+                left: -50px; 
+                top: 35%;
+                transform: scale(1) scaleX(1);
+            }
+            15% {
+                left: 20%;
+                top: 30%;
+                transform: scale(1.1) scaleX(1);
+            }
+            35% {
+                left: 45%;
+                top: 42%;
+                transform: scale(0.9) scaleX(1);
+            }
+            50% { 
+                left: 70%; 
+                top: 28%;
+                transform: scale(1) scaleX(-1);
+            }
+            65% {
+                left: 85%;
+                top: 38%;
+                transform: scale(1.15) scaleX(-1);
+            }
+            85% {
+                left: 60%;
+                top: 33%;
+                transform: scale(0.95) scaleX(-1);
+            }
+            100% {
+                left: calc(100% + 50px);
+                top: 30%;
+                transform: scale(1) scaleX(-1);
+            }
+        }
+
+        .butterfly-body {
+            width: 3px;
+            height: 14px;
+            background: #2d2d2d;
+            position: absolute;
+            left: 50%;
+            top: 3px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 1px #1a1a1a;
+        }
+
+        .butterfly-antenna {
+            width: 1px;
+            height: 4px;
+            background: #2d2d2d;
+            position: absolute;
+            top: 2px;
+        }
+
+        .butterfly-antenna:nth-child(1) { left: 10px; transform: rotate(-20deg); }
+        .butterfly-antenna:nth-child(2) { right: 10px; transform: rotate(20deg); }
+
+        .butterfly-wing {
+            position: absolute;
+            top: 4px;
+            animation: wing-flap 0.25s ease-in-out infinite;
+        }
+
+        .butterfly-wing.left {
+            left: 0;
+        }
+
+        .butterfly-wing.right {
+            right: 0;
+        }
+
+        /* Detailed wing pixels */
+        .wing-pixel {
+            position: absolute;
+            background: #ff69b4;
+        }
+
+        .butterfly-wing.left .wing-pixel:nth-child(1) { width: 8px; height: 6px; top: 0; left: 2px; background: #ff1493; }
+        .butterfly-wing.left .wing-pixel:nth-child(2) { width: 6px; height: 8px; top: 2px; left: 0; background: #ff69b4; }
+        .butterfly-wing.left .wing-pixel:nth-child(3) { width: 4px; height: 4px; top: 1px; left: 3px; background: #ffb6c1; }
+
+        .butterfly-wing.right .wing-pixel:nth-child(1) { width: 8px; height: 6px; top: 0; right: 2px; background: #ff1493; }
+        .butterfly-wing.right .wing-pixel:nth-child(2) { width: 6px; height: 8px; top: 2px; right: 0; background: #ff69b4; }
+        .butterfly-wing.right .wing-pixel:nth-child(3) { width: 4px; height: 4px; top: 1px; right: 3px; background: #ffb6c1; }
+
+        @keyframes wing-flap {
+            0%, 100% { transform: rotateX(0deg) scaleY(1); }
+            50% { transform: rotateX(30deg) scaleY(0.8); }
+        }
+
+        /* Detailed pixel art bird */
+        .bird {
+            position: absolute;
+            width: 28px;
+            height: 20px;
+            animation: bird-fly 15s linear infinite;
+            z-index: 100;
+        }
+
+        @keyframes bird-fly {
+            0% { 
+                left: -60px; 
+                top: 18%;
+            }
+            50% {
+                left: 50%;
+                top: 15%;
+            }
+            100% { 
+                left: calc(100% + 60px); 
+                top: 20%;
+            }
+        }
+
+        .bird-body {
+            width: 14px;
+            height: 10px;
+            background: linear-gradient(to bottom, #4169e1, #3a5bc7);
+            position: absolute;
+            left: 7px;
+            top: 5px;
+            box-shadow: 
+                inset 1px 0 0 #5a7ef1,
+                0 1px 0 #2a4bb7;
+        }
+
+        .bird-head {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(to bottom, #4169e1, #3a5bc7);
+            position: absolute;
+            left: 2px;
+            top: 3px;
+            box-shadow: inset 1px 0 0 #5a7ef1;
+        }
+
+        .bird-beak {
+            width: 3px;
+            height: 2px;
+            background: #ffa500;
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+
+        .bird-wing {
+            position: absolute;
+            background: linear-gradient(to bottom, #4169e1, #3a5bc7);
+            box-shadow: 0 1px 0 #2a4bb7;
+            animation: bird-flap 0.35s ease-in-out infinite;
+        }
+
+        .bird-wing.left {
+            width: 12px;
+            height: 6px;
+            left: 4px;
+            top: 8px;
+            transform-origin: right center;
+        }
+
+        .bird-wing.right {
+            width: 12px;
+            height: 6px;
+            right: 4px;
+            top: 8px;
+            transform-origin: left center;
+        }
+
+        @keyframes bird-flap {
+            0%, 100% { 
+                transform: translateY(0) rotate(-5deg); 
+            }
+            50% { 
+                transform: translateY(-3px) rotate(-15deg); 
+            }
+        }
+
+        .bird-tail {
+            width: 6px;
+            height: 8px;
+            background: linear-gradient(to bottom, #4169e1, #3a5bc7);
+            position: absolute;
+            right: 2px;
+            top: 8px;
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        /* Container and envelope */
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 400px;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            animation: envelope-float 3s ease-in-out infinite;
+            transition: all 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.4));
+        }
+
+        @keyframes envelope-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(1deg); }
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, #000 0%, #000 2%, transparent 2%),
+                linear-gradient(90deg, transparent 98%, #000 98%),
+                linear-gradient(0deg, #000 0%, #000 2%, transparent 2%),
+                linear-gradient(0deg, transparent 98%, #000 98%),
+                #f4e4c1;
+            background-size: 100% 100%;
+            position: relative;
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 6px #d4a574;
+        }
+
+        /* Wax seal */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: 
+                radial-gradient(circle, #8b0000 0%, #8b0000 35%, transparent 35%),
+                radial-gradient(circle, #c41e3a 0%, #c41e3a 55%, transparent 55%);
+            border: 4px solid #000;
+            border-radius: 50%;
+            z-index: 5;
+            cursor: pointer;
+            animation: seal-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes seal-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 20px #c41e3a, 0 0 40px #c41e3a;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 30px #c41e3a, 0 0 60px #c41e3a;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .wax-seal::after {
+            content: '👑';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+        }
+
+        /* Transform to letter */
+        .envelope.opening {
+            animation: none;
+            transform: scale(1.3);
+        }
+
+        .envelope.transformed {
+            width: 700px;
+            height: 500px;
+            animation: none;
+        }
+
+        .envelope.transformed .envelope-body {
+            background: 
+                linear-gradient(90deg, #000 0%, #000 1%, transparent 1%),
+                linear-gradient(90deg, transparent 99%, #000 99%),
+                linear-gradient(0deg, #000 0%, #000 1%, transparent 1%),
+                linear-gradient(0deg, transparent 99%, #000 99%),
+                repeating-linear-gradient(0deg, #faf5e9 0px, #faf5e9 24px, #e8dcc8 24px, #e8dcc8 25px),
+                #faf5e9;
+            border: 4px solid #000;
+            box-shadow: inset 0 0 0 8px #8b7355;
+        }
+
+        .envelope.transformed .wax-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Letter content */
+        .letter-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease 1.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .envelope.transformed .letter-content {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #2d2d2d;
+            margin: 0;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* Hint text */
+        .hint {
+            position: absolute;
+            bottom: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #2d2d2d;
+            font-size: 20px;
+            text-align: center;
+            animation: hint-pulse 2s ease-in-out infinite;
+            text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
+            white-space: nowrap;
+        }
+
+        @keyframes hint-pulse {
+            0%, 100% { opacity: 0.8; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 1; transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .envelope.opening .hint,
+        .envelope.transformed .hint {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .envelope {
+                width: 300px;
+                height: 210px;
+            }
+            
+            .envelope.transformed {
+                width: 95vw;
+                height: 70vh;
+            }
+            
+            .letter-content {
+                padding: 40px;
+            }
+            
+            .letter-content p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene-prairie"></div>
+    <div class="scene-beach"></div>
+
+    <!-- Detailed pixel art sun -->
+    <div class="sun">
+        <div class="sun-core"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+        <div class="sun-ray"></div>
+    </div>
+
+    <!-- Detailed pixel art clouds -->
+    <div class="cloud cloud-1">
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+    </div>
+    <div class="cloud cloud-2">
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+    </div>
+    <div class="cloud cloud-3">
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+        <div class="cloud-pixel"></div>
+    </div>
+
+    <!-- Prairie sunflowers -->
+    <div class="flower" style="left: 12%; bottom: 60px; animation-delay: 0s;">
+        <div class="flower-head">
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-center"></div>
+        </div>
+        <div class="flower-stem">
+            <div class="flower-leaf"></div>
+            <div class="flower-leaf"></div>
+        </div>
+    </div>
+    <div class="flower" style="left: 22%; bottom: 45px; animation-delay: 0.4s;">
+        <div class="flower-head">
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-center"></div>
+        </div>
+        <div class="flower-stem">
+            <div class="flower-leaf"></div>
+            <div class="flower-leaf"></div>
+        </div>
+    </div>
+    <div class="flower" style="left: 68%; bottom: 50px; animation-delay: 0.8s;">
+        <div class="flower-head">
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-center"></div>
+        </div>
+        <div class="flower-stem">
+            <div class="flower-leaf"></div>
+            <div class="flower-leaf"></div>
+        </div>
+    </div>
+    <div class="flower" style="left: 78%; bottom: 35px; animation-delay: 1.2s;">
+        <div class="flower-head">
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-center"></div>
+        </div>
+        <div class="flower-stem">
+            <div class="flower-leaf"></div>
+            <div class="flower-leaf"></div>
+        </div>
+    </div>
+    <div class="flower" style="left: 42%; bottom: 42px; animation-delay: 0.6s;">
+        <div class="flower-head">
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-petal"></div>
+            <div class="flower-center"></div>
+        </div>
+        <div class="flower-stem">
+            <div class="flower-leaf"></div>
+            <div class="flower-leaf"></div>
+        </div>
+    </div>
+
+    <!-- Detailed castle -->
+    <div class="castle">
+        <div class="castle-tower">
+            <div class="castle-roof"></div>
+            <div class="castle-window"></div>
+            <div class="castle-window"></div>
+        </div>
+        <div class="castle-wall">
+            <div class="castle-battlement"></div>
+        </div>
+        <div class="castle-tower">
+            <div class="castle-roof"></div>
+            <div class="castle-window"></div>
+            <div class="castle-window"></div>
+        </div>
+        <div class="castle-tower">
+            <div class="castle-roof"></div>
+            <div class="castle-window"></div>
+            <div class="castle-window"></div>
+        </div>
+    </div>
+
+    <!-- Beach waves -->
+    <div class="wave">
+        <div class="wave-line"></div>
+        <div class="wave-line"></div>
+        <div class="wave-line"></div>
+        <div class="wave-line"></div>
+        <div class="wave-line"></div>
+        <div class="wave-line"></div>
+    </div>
+
+    <!-- Detailed palm trees -->
+    <div class="palm-tree" style="left: 18%;">
+        <div class="palm-leaves">
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+        </div>
+        <div class="palm-trunk">
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+        </div>
+    </div>
+    <div class="palm-tree" style="right: 22%;">
+        <div class="palm-leaves">
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+        </div>
+        <div class="palm-trunk">
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+            <div class="palm-segment"></div>
+        </div>
+    </div>
+
+    <!-- Animated creatures -->
+    <div class="butterfly">
+        <div class="butterfly-antenna"></div>
+        <div class="butterfly-antenna"></div>
+        <div class="butterfly-body"></div>
+        <div class="butterfly-wing left">
+            <div class="wing-pixel"></div>
+            <div class="wing-pixel"></div>
+            <div class="wing-pixel"></div>
+        </div>
+        <div class="butterfly-wing right">
+            <div class="wing-pixel"></div>
+            <div class="wing-pixel"></div>
+            <div class="wing-pixel"></div>
+        </div>
+    </div>
+    
+    <div class="bird">
+        <div class="bird-beak"></div>
+        <div class="bird-head"></div>
+        <div class="bird-body"></div>
+        <div class="bird-wing left"></div>
+        <div class="bird-wing right"></div>
+        <div class="bird-tail"></div>
+    </div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-body"></div>
+            <div class="wax-seal" id="waxSeal"></div>
+            
+            <div class="letter-content">
+                <p>
+                    Dearest Salma,<br><br>
+                    Thou art cordially summoned<br>
+                    to a most Secret and Wondrous<br>
+                    occasion of grand celebration<br><br>
+                    upon the Sixteenth day of February<br>
+                    in the year Two Thousand and Twenty-Six<br><br>
+                    Further particulars shall be<br>
+                    revealed in due course.<br><br>
+                    Thy presence is most eagerly awaited.
+                </p>
+            </div>
+            
+            <div class="hint">Break the Royal Seal! 👑</div>
+        </div>
+    </div>
+
+    <script>
+        const body = document.body;
+        const envelope = document.getElementById('envelope');
+        const waxSeal = document.getElementById('waxSeal');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        const makeupEmojis = ['💄', '💅', '👄', '💋', '✨', '💎'];
+        const birdEmojis = ['🦜', '🐦', '🕊️'];
+        const dogEmojis = ['🐕', '🐶', '🦮'];
+        const celebrationEmojis = ['🎈', '🎉', '🎊', '🎁', '🎂', '🌟', '⭐', '🌻'];
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7b731', '#5f27cd', '#ff9ff3', '#54a0ff', '#ffd700'];
+
+        function getEnvelopeCenter() {
+            const rect = envelope.getBoundingClientRect();
+            return {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2
+            };
+        }
+
+        function createParticleExplosion() {
+            const center = getEnvelopeCenter();
+            const particleCount = 180;
+            
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    const rand = Math.random();
+                    
+                    if (rand < 0.2) {
+                        particle.textContent = makeupEmojis[Math.floor(Math.random() * makeupEmojis.length)];
+                        particle.style.fontSize = `${Math.random() * 15 + 20}px`;
+                    } else if (rand < 0.35) {
+                        particle.textContent = birdEmojis[Math.floor(Math.random() * birdEmojis.length)];
+                        particle.style.fontSize = `${Math.random() * 15 + 22}px`;
+                    } else if (rand < 0.5) {
+                        particle.textContent = dogEmojis[Math.floor(Math.random() * dogEmojis.length)];
+                        particle.style.fontSize = `${Math.random() * 15 + 22}px`;
+                    } else if (rand < 0.7) {
+                        particle.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+                        particle.style.fontSize = `${Math.random() * 15 + 25}px`;
+                    } else {
+                        particle.style.width = `${Math.random() * 6 + 4}px`;
+                        particle.style.height = `${Math.random() * 6 + 4}px`;
+                        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        particle.style.border = '2px solid #000';
+                    }
+                    
+                    particle.style.left = `${center.x}px`;
+                    particle.style.top = `${center.y}px`;
+                    particle.style.position = 'fixed';
+                    
+                    confettiContainer.appendChild(particle);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 350 + 200;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity - 120;
+                    
+                    const gravity = 450;
+                    const duration = Math.random() * 1500 + 2000;
+                    const startTime = Date.now();
+                    
+                    function animate() {
+                        const elapsed = Date.now() - startTime;
+                        const t = elapsed / duration;
+                        
+                        if (t < 1) {
+                            const x = center.x + vx * (elapsed / 1000);
+                            const y = center.y + vy * (elapsed / 1000) + 0.5 * gravity * Math.pow(elapsed / 1000, 2);
+                            
+                            particle.style.left = `${x}px`;
+                            particle.style.top = `${y}px`;
+                            particle.style.opacity = 1 - t;
+                            particle.style.transform = `rotate(${t * 720}deg)`;
+                            
+                            requestAnimationFrame(animate);
+                        } else {
+                            particle.remove();
+                        }
+                    }
+                    
+                    animate();
+                }, i * 6);
+            }
+        }
+
+        waxSeal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            
+            envelope.classList.add('opening');
+            
+            createParticleExplosion();
+            setTimeout(createParticleExplosion, 250);
+            setTimeout(createParticleExplosion, 500);
+            
+            setTimeout(() => {
+                envelope.classList.remove('opening');
+                envelope.classList.add('transformed');
+                body.classList.add('beach-mode');
+            }, 600);
+        });
+    </script>
+</body>
+</html>
